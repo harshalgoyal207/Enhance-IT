@@ -22,12 +22,22 @@ app.use((req, res, next) => {
 global.isMockDB = false;
 const mockStore = require('./utils/mockStore');
 
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/enhance-it')
-    .then(() => console.log('✅ MongoDB connected successfully'))
-    .catch(err => {
-        console.error('❌ MongoDB connection error. Switching to MOCK DATABASE (In-Memory).');
-        global.isMockDB = true;
-    });
+const MONGODB_URI = process.env.MONGODB_URI;
+
+if (!MONGODB_URI) {
+    console.error('⚠️ MONGODB_URI is not defined. Switching to MOCK DATABASE automatically.');
+    global.isMockDB = true;
+} else {
+    mongoose.connect(MONGODB_URI, {
+        serverSelectionTimeoutMS: 5000, // Timeout after 5 seconds instead of hanging
+    })
+        .then(() => console.log('✅ MongoDB connected successfully'))
+        .catch(err => {
+            console.error('❌ MongoDB connection error:', err.message);
+            console.error('🔄 Switching to MOCK DATABASE (In-Memory).');
+            global.isMockDB = true;
+        });
+}
 
 // Middleware to inject mock models if DB is down
 app.use((req, res, next) => {
