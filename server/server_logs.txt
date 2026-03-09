@@ -1,0 +1,8 @@
+﻿
+> server@1.0.0 start
+> node index.js
+
+[dotenv@17.3.1] injecting env (11) from .env -- tip: ΓÜÖ∩╕Å  override existing env vars with { override: true }
+[MockDB] using persistent file at: C:\Users\LENOVO\Downloads\PRACTICE\ENHANCE IT\server\mock_database.json
+[MockDB] Loaded existing data. Users: 1
+Server running on port 5000

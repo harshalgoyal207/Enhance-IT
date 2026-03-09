@@ -1,0 +1,21 @@
+# Dependencies
+node_modules
+client/node_modules
+server/node_modules
+
+# Build outputs
+client/dist
+.vercel
+
+# Environment variables
+.env
+client/.env
+server/.env
+*.local
+
+# Mock Database
+server/mock_database.json
+
+# OS files
+.DS_Store
+Thumbs.db
